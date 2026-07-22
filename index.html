@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>간편 알람</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="clock">
+      <div id="current-time">00:00:00</div>
+      <div id="current-date">-</div>
+    </header>
+
+    <section class="add-alarm">
+      <input type="time" id="alarm-time-input" />
+      <input type="text" id="alarm-label-input" placeholder="라벨 (선택)" maxlength="20" />
+      <button id="add-alarm-btn">알람 추가</button>
+    </section>
+
+    <section class="alarm-list-section">
+      <h2>알람 목록</h2>
+      <ul id="alarm-list"></ul>
+      <p id="empty-msg" class="empty-msg">등록된 알람이 없습니다.</p>
+    </section>
+  </div>
+
+  <div id="ringing-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-icon">⏰</div>
+      <div id="ringing-label">알람</div>
+      <div id="ringing-time">00:00</div>
+      <div class="modal-actions">
+        <button id="snooze-btn">5분 미루기</button>
+        <button id="stop-btn">끄기</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
