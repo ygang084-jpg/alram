@@ -54,6 +54,16 @@ body {
   font-size: 0.95rem;
 }
 
+.weather {
+  text-align: center;
+  margin-bottom: 24px;
+  padding: 10px 14px;
+  background: #fdf3e7;
+  border-radius: 16px;
+  font-size: 0.95rem;
+  color: #7a5c46;
+}
+
 .add-alarm {
   display: flex;
   gap: 8px;

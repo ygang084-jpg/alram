@@ -1,7 +1,13 @@
 const STORAGE_KEY = "simple-alarm-list";
 
+const WEATHER_LAT = 37.5665;
+const WEATHER_LON = 126.978;
+const WEATHER_API_KEY = "ad26083581771a15535d52f81d24fda5";
+const WEATHER_URL = `https://api.openweathermap.org/data/2.5/weather?lat=${WEATHER_LAT}&lon=${WEATHER_LON}&units=metric&lang=kr&appid=${WEATHER_API_KEY}`;
+
 const timeEl = document.getElementById("current-time");
 const dateEl = document.getElementById("current-date");
+const weatherInfoEl = document.getElementById("weather-info");
 const timeInput = document.getElementById("alarm-time-input");
 const labelInput = document.getElementById("alarm-label-input");
 const addBtn = document.getElementById("add-alarm-btn");
@@ -207,6 +213,19 @@ function snooze() {
   renderAlarms();
 }
 
+async function fetchWeather() {
+  try {
+    const res = await fetch(WEATHER_URL);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const temp = Math.round(data.main.temp);
+    const desc = data.weather?.[0]?.description ?? "";
+    weatherInfoEl.textContent = `${data.name || "현재 위치"} ${temp}°C ${desc}`;
+  } catch (err) {
+    weatherInfoEl.textContent = "날씨 정보를 불러올 수 없습니다.";
+  }
+}
+
 addBtn.addEventListener("click", addAlarm);
 timeInput.addEventListener("keydown", (e) => {
   if (e.key === "Enter") addAlarm();
@@ -219,5 +238,7 @@ snoozeBtn.addEventListener("click", snooze);
 
 renderClock();
 renderAlarms();
+fetchWeather();
 setInterval(renderClock, 1000);
 setInterval(checkAlarms, 1000);
+setInterval(fetchWeather, 10 * 60 * 1000);
