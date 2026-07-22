@@ -29,6 +29,18 @@ body {
   margin-bottom: 28px;
 }
 
+.clock-image {
+  display: block;
+  width: 100%;
+  max-height: 160px;
+  object-fit: contain;
+  background: #fffdfa;
+  border-radius: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 12px 30px rgba(196, 154, 108, 0.3);
+  border: 1px solid #f5e6d8;
+}
+
 #current-time {
   font-size: 2.6rem;
   font-weight: 700;
